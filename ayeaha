@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For Ayesha ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 30px 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      animation: bounce 1.4s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 22px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background: #ff2f68;
+      color: white;
+      box-shadow: 0 0 25px rgba(255,47,104,0.6);
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff2f68;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 22px;
+      min-height: 45px;
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: fixed;
+      top: 100vh;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .final {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 28px 18px;
+        border-radius: 24px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.18rem;
+      }
+
+      button {
+        width: 130px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <div class="emoji">🥺❤️</div>
+
+    <h1>Hey Ayesha...</h1>
+
+    <p>
+      I made this tiny website because texting “I miss you”
+      was too normal, and apparently I am a romantic web developer now.
+    </p>
+
+    <h2>Do you like me, Ayesha? 😏❤️</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 😒</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    let noCount = 0;
+
+    yesBtn.addEventListener("click", showLove);
+    yesBtn.addEventListener("touchstart", showLove);
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("click", handleNoClick);
+
+    function showLove() {
+      card.innerHTML = `
+        <div class="emoji">💖😭</div>
+
+        <h1>I KNEW IT, AYESHA!</h1>
+
+        <p class="final">
+          Congratulations, you just made my heart do 999 push-ups. <br><br>
+          You are officially my favorite notification,
+          my cutest problem, and my biggest reason to smile. ❤️
+        </p>
+
+        <h2>Now smile, because you look cute when you smile 😌</h2>
+      `;
+
+      startHeartRain();
+    }
+
+    function handleNoClick() {
+      noCount++;
+
+      if (noCount === 1) {
+        message.textContent = "Wrong answer, Ayesha. Try again 😭";
+      } else if (noCount === 2) {
+        message.textContent = "My heart is buffering... 💔";
+      } else if (noCount === 3) {
+        message.textContent = "No button is illegal now 🚫";
+      } else {
+        message.textContent = "System error: Ayesha must click YES 😤";
+      }
+
+      moveNoButton();
+    }
+
+    function moveNoButton(event) {
+      if (event) {
+        event.preventDefault();
+      }
+
+      const maxX = 90;
+      const maxY = 70;
+
+      const x = Math.random() * maxX * 2 - maxX;
+      const y = Math.random() * maxY * 2 - maxY;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function startHeartRain() {
+      setInterval(createHeart, 140);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+
+      const hearts = ["❤️", "💖", "💕", "💘", "🥰", "😭"];
+      heart.className = "heart";
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 650);
+  </script>
+
+</body>
+</html>
